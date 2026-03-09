@@ -170,19 +170,6 @@ This Terraform stack can be used for:
 
 ------------------------------------------------------------------------
 
-# Contributing
-
-Contributions are welcome.
-
-Possible improvements:
-
--   NSG support
--   NAT Gateway integration
--   Service Gateway
--   Database service modules
-
-------------------------------------------------------------------------
-
 # Author
 
 **Jeferson Ferreira**

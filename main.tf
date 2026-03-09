@@ -180,9 +180,9 @@ module "nsg-instances" {
   ]
 }
 
-module "subnet-ger" {
+module "subnet-mgmt" {
     source = "./modules/subnet"
-    cidr_block                 = "10.0.0.0/24"
+    cidr_block                 = var.subnet_mgmt_cidr_24
     compartment_id             = var.compartment_id
     display_name               = "subnet-ger"
     dns_label                  = "subnetger"
@@ -192,7 +192,7 @@ module "subnet-ger" {
 
 module "subnet-dbs" {
     source = "./modules/subnet"
-    cidr_block                 = "10.0.1.0/24"
+    cidr_block                 = var.subnet_dbs_cidr_24
     compartment_id             = var.compartment_id
     display_name               = "subnet-dbs"
     dns_label                  = "subnetdbs"

@@ -56,3 +56,14 @@ variables:
     default: "10.0.2.0/24"
     pattern: "^([0-9]{1,3}\\.){3}[0-9]{1,3}/24$"
     required: true
+
+    # heading under Application Information tab
+    title: "Output variables"
+    # text under heading
+    description: "Local Peering Gateway OCID used to peer this VCN with the OKE VCN."
+
+    # output variable groups
+    outputGroups:
+      - title: "Local Peering Gateway"
+        outputs:
+          - lpg-vcn-dbs-vcn-oke.local_peering_gateway_id

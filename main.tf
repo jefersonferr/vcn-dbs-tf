@@ -64,11 +64,11 @@ module "rt-private-subnet" {
   ]
 }
 
-module "sl-subnet-ger" {
+module "sl-subnet-mgmt" {
     source                      = "./modules/default_security_list"
     default_security_list_id    = module.vcn-dbs.vnc_default_security_list_id
     compartment_id              = var.compartment_id
-    display_name                = "sl-subnet-ger"
+    display_name                = "sl-subnet-mgmt"
 
   ingress_security_rules = [
     {
@@ -100,7 +100,7 @@ module "sl-subnet-dbs" {
   source         = "./modules/security_list"
   compartment_id = var.compartment_id
   vcn_id         = module.vcn-dbs.vcn_id
-  display_name   = "sl-private-subnet-vcn-db-systems"
+  display_name   = "sl-subnet-dbs"
 
   ingress_security_rules = [
     {
@@ -184,8 +184,8 @@ module "subnet-mgmt" {
     source = "./modules/subnet"
     cidr_block                 = var.subnet_mgmt_cidr_24
     compartment_id             = var.compartment_id
-    display_name               = "subnet-ger"
-    dns_label                  = "subnetger"
+    display_name               = "subnet-mgmt"
+    dns_label                  = "subnetmgmt"
     route_table_id             = module.rt-public-subnet.default_route_table_id
     vcn_id                     = module.vcn-dbs.vcn_id
 }
